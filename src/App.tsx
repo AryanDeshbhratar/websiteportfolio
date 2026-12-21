@@ -19,9 +19,14 @@ export default function App() {
   } | null>(null);
 
   const handleResumeClick = () => {
-    if (PROFILE_CONFIG.resumePdfUrl.trim()) {
+    const rawUrl = PROFILE_CONFIG.resumePdfUrl.trim();
+    if (rawUrl) {
+      const isExternal = /^(https?:)?\/\//i.test(rawUrl);
+      const resolvedUrl = isExternal
+        ? rawUrl
+        : `${import.meta.env.BASE_URL}${rawUrl.replace(/^(\.\/|\/)/, '')}`;
       const link = document.createElement('a');
-      link.href = PROFILE_CONFIG.resumePdfUrl;
+      link.href = resolvedUrl;
       link.download = 'Aryan-Data-Analyst-Resume.pdf';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
